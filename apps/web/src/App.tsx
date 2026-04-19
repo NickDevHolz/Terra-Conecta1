@@ -1,62 +1,80 @@
-function App() {
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { GuestRoute } from './modules/auth/components/GuestRoute';
+import { ProtectedRoute } from './modules/auth/components/ProtectedRoute';
+import { LoginPage } from './modules/auth/pages/LoginPage';
+import { useSessionStore } from './modules/auth/store/session-store';
+
+function AppShell() {
+  const user = useSessionStore((state) => state.user);
+  const clearSession = useSessionStore((state) => state.clearSession);
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <div>
             <p className="text-sm uppercase tracking-[0.35em] text-cyan-300/80">Terra Conecta</p>
-            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Protótipo Web</h1>
+            <h1 className="text-2xl font-semibold text-white">Painel de Controle</h1>
           </div>
-          <nav className="flex gap-4 text-sm text-slate-300">
-            <a href="#" className="transition hover:text-white">Dashboard</a>
-            <a href="#" className="transition hover:text-white">Gestão</a>
-            <a href="#" className="transition hover:text-white">Solicitações</a>
-          </nav>
+          <div className="flex items-center gap-4 text-sm text-slate-300">
+            <span>{user?.name}</span>
+            <button
+              type="button"
+              onClick={clearSession}
+              className="rounded-2xl border border-slate-700 bg-slate-900/90 px-4 py-2 transition hover:border-cyan-300 hover:text-white"
+            >
+              Sair
+            </button>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-12">
         <section className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-10 shadow-[0_30px_80px_-40px_rgba(17,24,39,0.9)]">
-          <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <div>
-              <span className="inline-flex rounded-full bg-cyan-500/10 px-4 py-1 text-sm font-medium text-cyan-300 ring-1 ring-cyan-300/20">
-                Fundação visual
-              </span>
-              <h2 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                Estrutura frontend pronta para evolução.
-              </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-                Esta fase prepara o design system, o layout base e os primeiros componentes de navegação para o protótipo.
-              </p>
+          <h2 className="text-3xl font-semibold text-white">Bem-vindo ao protótipo</h2>
+          <p className="mt-4 max-w-2xl text-slate-300">
+            A autenticação está ativa. A partir daqui, podemos construir o dashboard, gestão e fluxos operacionais.
+          </p>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6">
+              <h3 className="text-lg font-semibold text-white">Acesso protegido</h3>
+              <p className="mt-3 text-slate-400">Somente usuários autenticados conseguem ver este conteúdo.</p>
             </div>
-            <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-7 shadow-xl shadow-slate-950/20">
-              <p className="text-sm uppercase tracking-[0.28em] text-slate-400">Status</p>
-              <div className="mt-6 space-y-4 text-slate-200">
-                <p>✔️ Roteamento base</p>
-                <p>✔️ Tailwind configurado</p>
-                <p>✔️ Tipagem do React pronta</p>
-                <p>✔️ Layout inicial do dashboard</p>
-              </div>
+            <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6">
+              <h3 className="text-lg font-semibold text-white">Próximos passos</h3>
+              <p className="mt-3 text-slate-400">Implementar o dashboard inicial, gestão de usuárias e solicitações.</p>
             </div>
           </div>
         </section>
-
-        <section className="mt-10 grid gap-6 md:grid-cols-2">
-          <article className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
-            <h3 className="text-xl font-semibold text-white">Modo de uso</h3>
-            <p className="mt-4 text-slate-400">
-              Continue a construção adicionando rotas, páginas de autenticação, cards de métricas e componentes de formulário.
-            </p>
-          </article>
-          <article className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6">
-            <h3 className="text-xl font-semibold text-white">Próximo passo</h3>
-            <p className="mt-4 text-slate-400">
-              Implementar a navegação e o shell do sistema na próxima fase, usando a base visual criada aqui.
-            </p>
-          </article>
-        </section>
       </main>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <LoginPage />
+            </GuestRoute>
+          }
+        />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <AppShell />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
