@@ -3,6 +3,7 @@ import { GuestRoute } from './modules/auth/components/GuestRoute';
 import { ProtectedRoute } from './modules/auth/components/ProtectedRoute';
 import { LoginPage } from './modules/auth/pages/LoginPage';
 import { useSessionStore } from './modules/auth/store/session-store';
+import { DashboardPage } from './modules/dashboard/pages/DashboardPage';
 
 function AppShell() {
   const user = useSessionStore((state) => state.user);
@@ -30,23 +31,7 @@ function AppShell() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-12">
-        <section className="rounded-[2rem] border border-slate-800 bg-slate-900/80 p-10 shadow-[0_30px_80px_-40px_rgba(17,24,39,0.9)]">
-          <h2 className="text-3xl font-semibold text-white">Bem-vindo ao protótipo</h2>
-          <p className="mt-4 max-w-2xl text-slate-300">
-            A autenticação está ativa. A partir daqui, podemos construir o dashboard, gestão e fluxos operacionais.
-          </p>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6">
-              <h3 className="text-lg font-semibold text-white">Acesso protegido</h3>
-              <p className="mt-3 text-slate-400">Somente usuários autenticados conseguem ver este conteúdo.</p>
-            </div>
-            <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6">
-              <h3 className="text-lg font-semibold text-white">Próximos passos</h3>
-              <p className="mt-3 text-slate-400">Implementar o dashboard inicial, gestão de usuárias e solicitações.</p>
-            </div>
-          </div>
-        </section>
+        <DashboardPage />
       </main>
     </div>
   );
