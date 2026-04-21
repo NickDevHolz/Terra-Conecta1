@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: terra_conecta_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: terraconecta
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: terra_conecta_api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${PWD}:/app
+      - /app/node_modules
+      - /app/apps/api/node_modules
+      - /app/apps/web/node_modules
+      - /app/packages/design-tokens/node_modules
+      - /app/packages/shared-contracts/node_modules
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/terraconecta?schema=public
+      - PORT=3000
+    depends_on:
+      - db
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: terra_conecta_web
+    ports:
+      - "5173:5173"
+    volumes:
+    
+      - ${PWD}:/app
+      - /app/node_modules
+      - /app/apps/api/node_modules
+      - /app/apps/web/node_modules
+      - /app/packages/design-tokens/node_modules
+      - /app/packages/shared-contracts/node_modules
+      
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

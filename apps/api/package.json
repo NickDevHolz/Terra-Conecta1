@@ -1,5 +1,5 @@
 {
-  "name": "terra-conecta-api",
+  "name": "api",
   "private": true,
   "version": "0.0.0",
   "scripts": {
@@ -10,24 +10,24 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@nestjs/common": "^10.4.0",
-    "@nestjs/core": "^10.4.0",
-    "@nestjs/platform-express": "^10.4.0",
-    "reflect-metadata": "^0.1.13",
-    "rimraf": "^5.0.0"
+    "@nestjs/common": "latest",
+    "@nestjs/core": "latest",
+    "@nestjs/platform-express": "latest",
+    "reflect-metadata": "latest",
+    "rimraf": "latest"
   },
   "devDependencies": {
-    "@nestjs/cli": "^10.4.0",
-    "@nestjs/schematics": "^10.4.0",
-    "@types/express": "^4.17.21",
-    "@types/node": "^20.14.0",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-import": "^2.35.0",
-    "eslint-plugin-prettier": "^5.0.0",
-    "prettier": "^3.16.4",
-    "typescript": "^5.6.2",
-    "ts-node": "^10.9.1",
-    "ts-node-dev": "^2.0.0"
+    "@nestjs/cli": "latest",
+    "@nestjs/schematics": "latest",
+    "@types/express": "latest",
+    "@types/node": "latest",
+    "eslint": "latest",
+    "eslint-config-prettier": "latest",
+    "eslint-plugin-import": "latest",
+    "eslint-plugin-prettier": "latest",
+    "prettier": "latest",
+    "typescript": "latest",
+    "ts-node": "latest",
+    "ts-node-dev": "latest"
   }
 }
